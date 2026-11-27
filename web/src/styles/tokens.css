@@ -1,35 +1,45 @@
-/* Every colour, font and size used by the app. Components use only these tokens. */
+/* Every colour, font and size used by the app. Components use only these tokens.
+   Brand: GFPV red (#E30613, as on gfpv.fr and the logo) on black, white for emphasis. */
 :root {
-  /* Surfaces */
-  --bg: #0b0d12;
-  --bg-nav: #0e1117;
-  --surface: #12151c;
-  --surface-2: #191d26;
-  --hero-from: #1a1f2a;
-  --line: #262c38;
-  --line-soft: #1f2430;
-  --track: #2a3140;
+  /* Surfaces: neutral black, like the logo */
+  --bg: #0a0a0c;
+  --bg-nav: #0e0e11;
+  --surface: #141418;
+  --surface-2: #1c1c22;
+  --hero-from: #241215; /* red-tinged top of the "now racing" card */
+  --line: #2a2a32;
+  --line-soft: #1f1f25;
+  --track: #34343d;
 
   /* Text */
-  --text: #f2f4f8;
-  --muted: #a0a8b8;
-  --faint: #8b94a5;
-  --on-chip: #0b0d12;
+  --text: #f4f4f6;
+  --muted: #a7a7b2;
+  --faint: #8c8c98;
+  --on-chip: #0a0a0c; /* dark text on light fills (frequency chips, tags) */
 
-  /* Signal colours */
-  --accent: #c6ff3d;
-  --accent-hover: #e2ff9a;
-  --accent-tint: rgba(198, 255, 61, 0.08);
-  --live: #ff4d5e;
+  /* Brand red. --brand for fills (white text on it), --accent for red text, borders and rings on black. */
+  --brand: #e30613;
+  --brand-dark: #b8050f;
+  --on-brand: #ffffff;
+  --accent: #ff3b47;
+  --accent-hover: #ff6b74;
+  --accent-tint: rgba(227, 6, 19, 0.14); /* "you" rows */
+
+  /* Race states */
+  --live: #ff3b47;
   --staging: #ffb020;
-  --upper: #8fb4ff;
-  --lower: #c9a7ff;
+  --next: #f4f4f6; /* next up: white, so it never competes with LIVE */
+  --adv: #f4f4f6;
+
+  /* Bracket sides */
+  --upper: #f4f4f6;
+  --lower: #8e96a8;
   --final: #f5c542;
   --gold: #f5c542;
   --silver: #c9d1dc;
   --bronze: #d9925a;
 
-  /* Frequency chips, by channel number (R1, F4, …) */
+  /* Frequency chips, by channel number (R1, F4, …). Functional colours, kept off-brand on purpose. */
   --ch-1: #4da3ff;
   --ch-2: #a98bff;
   --ch-3: #ffb020;
@@ -38,7 +48,7 @@
   --ch-6: #ff7aa2;
   --ch-7: #e8e45a;
   --ch-8: #2ee6c5;
-  --ch-none: #5a6374;
+  --ch-none: #5a5a66;
 
   /* Type */
   --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;

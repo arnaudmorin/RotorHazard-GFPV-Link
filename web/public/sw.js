@@ -2,7 +2,7 @@
 // - Page navigations: network first, falling back to the last shell when offline.
 // - Hashed build assets (/app/assets/…): cache first; they never change.
 // - The API is never cached: results must always be live.
-const CACHE = 'gfpv-shell-v1';
+const CACHE = 'gfpv-shell-v2';
 const SHELL = '/app/index.html';
 
 self.addEventListener('install', (event) => {

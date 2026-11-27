@@ -74,7 +74,7 @@
     <section class="card next" aria-label={t('live.next')}>
       <div class="head">
         <div>
-          <span class="eyebrow accent">{t('live.next')}</span>
+          <span class="eyebrow next-label">{t('live.next')}</span>
           <h2 class="display">{next.name}</h2>
         </div>
         <Tag tag={heatTag(m, next)} />
@@ -153,7 +153,11 @@
     letter-spacing: 0.12em;
   }
   .pill.live {
-    background: var(--live);
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+  .pill.live .dot {
+    background: var(--on-brand);
   }
   .pill.staging {
     background: var(--staging);
@@ -209,7 +213,7 @@
     background: var(--staging);
   }
   .state-done .strip span.on {
-    background: var(--accent);
+    background: var(--next);
   }
   .rows {
     border-top: 1px solid var(--line);
@@ -219,7 +223,7 @@
   }
 
   .next {
-    border-top: 2px solid var(--accent);
+    border-top: 2px solid var(--next);
   }
   .head {
     display: flex;
@@ -233,8 +237,8 @@
     flex-direction: column;
     gap: 2px;
   }
-  .accent {
-    color: var(--accent);
+  .next-label {
+    color: var(--next);
   }
   h2 {
     font-size: 32px;

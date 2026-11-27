@@ -52,7 +52,7 @@
     if (order.current && !isFinished(m, order.current)) {
       add(m.live.state === 'racing' ? t('live.now') : t('live.current'), 'var(--live)', order.current);
     }
-    add(t('live.next'), 'var(--accent)', order.upcoming[0]);
+    add(t('live.next'), 'var(--next)', order.upcoming[0]);
     if (me != null) {
       const mine = nextHeatFor(m, me);
       if (mine) add(t('bracket.yourRace'), 'var(--accent)', mine.heat, mine.ahead === 1 ? t('me.aheadOne') : t('me.ahead', { n: mine.ahead }));
@@ -273,9 +273,9 @@
     letter-spacing: 0.1em;
   }
   .focus[aria-pressed='true'] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-chip);
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--on-brand);
   }
   .hint {
     margin: -8px 0 0;

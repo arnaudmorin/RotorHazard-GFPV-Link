@@ -350,9 +350,9 @@
     color: var(--text);
   }
   .btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-chip);
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--on-brand);
     font-family: var(--font-display);
     font-size: 16px;
     font-weight: 700;
@@ -518,8 +518,8 @@
     color: var(--text);
   }
   .status-live .status button[aria-pressed='true'] {
-    background: var(--live);
-    color: var(--on-chip);
+    background: var(--brand);
+    color: var(--on-brand);
   }
   .actions {
     display: flex;

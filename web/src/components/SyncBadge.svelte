@@ -34,12 +34,12 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--muted);
   }
   .bad {
-    color: var(--live);
+    color: var(--staging);
   }
   .bad .dot {
-    background: var(--live);
+    background: var(--staging);
   }
 </style>

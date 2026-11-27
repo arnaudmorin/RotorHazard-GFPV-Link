@@ -257,7 +257,7 @@
     background: var(--live);
   }
   .bar.you {
-    background: var(--accent);
+    background: var(--next);
   }
   .you-label {
     color: var(--accent);

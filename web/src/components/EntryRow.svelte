@@ -107,7 +107,8 @@
     color: var(--faint);
   }
   .pos {
-    width: 40px;
+    width: 46px;
+    padding-left: 4px;
     flex-shrink: 0;
     text-align: center;
     font-size: 24px;

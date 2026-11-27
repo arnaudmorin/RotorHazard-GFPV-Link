@@ -126,7 +126,7 @@
     border-color: var(--accent);
   }
   .st-next {
-    border-color: var(--accent);
+    border-color: var(--next);
   }
   .st-live {
     border-color: var(--live);
@@ -181,13 +181,13 @@
     color: var(--faint);
   }
   .st-live .st {
-    background: var(--live);
-    border-color: var(--live);
-    color: var(--on-chip);
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--on-brand);
   }
   .st-next .st {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--next);
+    border-color: var(--next);
     color: var(--on-chip);
   }
   .slot {

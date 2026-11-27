@@ -32,7 +32,7 @@ export function outcomeLabel(o, position) {
 }
 
 export function outcomeColor(o, position) {
-  if (o === 'adv') return 'var(--accent)';
+  if (o === 'adv') return 'var(--adv)';
   if (o === 'down') return 'var(--lower)';
   if (o === 'podium') return position <= 3 ? ['var(--gold)', 'var(--silver)', 'var(--bronze)'][position - 1] : 'var(--muted)';
   return 'var(--faint)';

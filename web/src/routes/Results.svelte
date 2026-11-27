@@ -117,8 +117,8 @@
     white-space: nowrap;
   }
   .switch button[aria-selected='true'] {
-    background: var(--accent);
-    color: var(--on-chip);
+    background: var(--brand);
+    color: var(--on-brand);
   }
   .head {
     display: flex;
@@ -148,7 +148,8 @@
     color: var(--accent);
   }
   .pos {
-    width: 40px;
+    width: 46px;
+    padding-left: 4px;
     flex-shrink: 0;
     text-align: center;
     font-size: 24px;
