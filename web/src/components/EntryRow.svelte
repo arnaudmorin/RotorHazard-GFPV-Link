@@ -33,7 +33,7 @@
     {#if pilotId != null}
       <span class="name display">{isMe ? '★ ' : ''}{pilotName(m, pilotId)}</span>
       {#if result}
-        <span class="sub">{t('race.total')} {ms(result.total_ms)} · {t('race.best')} {ms(result.best_lap_ms)}</span>
+        <span class="sub">{t('race.lapCount', { n: result.laps.length })} · {ms(result.total_ms)} · {t('race.best')} {ms(result.best_lap_ms)}</span>
       {:else if from}
         <span class="sub">{from}{#if entry.tentative}<span class="tent" title={t('race.tentative')}> *</span>{/if}</span>
       {/if}

@@ -1,9 +1,10 @@
 // Text for tags, seeds and outcomes, shared by every screen.
 import { t, ordinal } from './i18n.svelte.js';
+import { races } from './model.js';
 
 const TONES = { upper: 'var(--upper)', lower: 'var(--lower)', final: 'var(--final)' };
 
-/** Skewed tag of a heat: "UPPER · R2", "FINAL", or the class name. */
+/** Skewed tag of a heat: "UPPER · R2", "FINAL", or "QUALIFIER · R3" (class name for other classes). */
 export function heatTag(m, heat) {
   const b = m.bracket.get(heat.id);
   if (b) {
@@ -12,7 +13,9 @@ export function heatTag(m, heat) {
   }
   const cls = m.classById.get(heat.class_id);
   if (!cls) return null;
-  return { text: cls.kind === 'qualifier' ? t('class.qualifier') : cls.name, tone: 'var(--muted)' };
+  // Qualifier heats run once per round: the next run of a heat is round (runs so far + 1).
+  const side = cls.kind === 'qualifier' ? t('class.qualifier') : cls.name;
+  return { text: t('side.round', { side, round: races(m, heat.id).length + 1 }), tone: 'var(--muted)' };
 }
 
 /** "Race 8 · 4th" for a heat seed, "Qualification · 9th" for a class seed. */
