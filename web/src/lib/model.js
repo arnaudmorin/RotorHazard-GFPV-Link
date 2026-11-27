@@ -270,3 +270,57 @@ export function rankingFor(m, pilotId) {
 export function activePilots(m) {
   return [...m.pilotById.values()].sort((a, b) => a.callsign.localeCompare(b.callsign, undefined, { sensitivity: 'base' }));
 }
+
+/**
+ * Status of a heat on the bracket: 'done' (has results), 'live' (current heat),
+ * 'next' (first in the running order) or 'pending'.
+ */
+export function heatStatus(m, heat, order = runningOrder(m)) {
+  if (isFinished(m, heat)) return 'done';
+  if (order.current?.id === heat.id) return 'live';
+  if (order.upcoming[0]?.id === heat.id) return 'next';
+  return 'pending';
+}
+
+/** Where a heat's finishers go: [{ heat, ranks: [1, 2] }], in running order. */
+export function feeds(m, heat) {
+  const by = new Map();
+  for (const [key, target] of m.consumers) {
+    const [src, rank] = key.split(':').map(Number);
+    if (src !== heat.id) continue;
+    if (!by.has(target.id)) by.set(target.id, { heat: target, ranks: [] });
+    by.get(target.id).ranks.push(rank);
+  }
+  return [...by.values()]
+    .map((f) => ({ ...f, ranks: f.ranks.sort((a, b) => a - b) }))
+    .sort((a, b) => a.heat.order - b.heat.order);
+}
+
+/** Heats feeding into a heat (from its slot seeds). */
+export function feeders(m, heat) {
+  const ids = new Set();
+  for (const s of heat.slots || []) if (s.seed?.type === 'heat') ids.add(s.seed.id);
+  return [...ids].map((id) => m.heatById.get(id)).filter(Boolean);
+}
+
+/**
+ * A bracket class laid out for display:
+ * { upper: [[heat…] per round], lower: [...], final: [heat…], done, total }
+ */
+export function bracketLayout(m, classId) {
+  const out = { upper: [], lower: [], final: [], done: 0, total: 0 };
+  for (const heat of classHeats(m, classId)) {
+    const b = m.bracket.get(heat.id);
+    if (!b) continue;
+    out.total++;
+    if (isFinished(m, heat)) out.done++;
+    if (b.side === 'final') {
+      out.final.push(heat);
+      continue;
+    }
+    const col = out[b.side];
+    while (col.length < b.round) col.push([]);
+    col[b.round - 1].push(heat);
+  }
+  return out;
+}

@@ -9,6 +9,10 @@ import {
   bracketStatus,
   pilotResults,
   bestLap,
+  heatStatus,
+  feeds,
+  feeders,
+  bracketLayout,
 } from './model.js';
 import { ms, channel } from './format.js';
 
@@ -127,5 +131,28 @@ describe('format', () => {
     expect(channel('R3')).toBe(3);
     expect(channel('F4')).toBe(4);
     expect(channel('—')).toBe(null);
+  });
+});
+
+describe('bracket layout', () => {
+  it('groups heats by side and round', () => {
+    const l = bracketLayout(m, 2);
+    expect(l.upper.map((r) => r.map((h) => h.id))).toEqual([[201, 202, 203, 204], [207, 208], [212]]);
+    expect(l.lower.map((r) => r.map((h) => h.id))).toEqual([[205, 206], [209, 210], [211], [213]]);
+    expect(l.final.map((h) => h.id)).toEqual([214]);
+    expect([l.done, l.total]).toEqual([6, 14]);
+  });
+
+  it('knows where finishers go and where pilots come from', () => {
+    expect(feeds(m, heat(207)).map((f) => [f.heat.id, f.ranks])).toEqual([[209, [3]], [210, [4]], [212, [1, 2]]]);
+    expect(feeds(m, heat(214))).toEqual([]);
+    expect(feeders(m, heat(214)).map((h) => h.id).sort()).toEqual([212, 213]);
+  });
+
+  it('gives each heat a status', () => {
+    expect(heatStatus(m, heat(201))).toBe('done');
+    expect(heatStatus(m, heat(207))).toBe('live');
+    expect(heatStatus(m, heat(208))).toBe('next');
+    expect(heatStatus(m, heat(214))).toBe('pending');
   });
 });

@@ -2,11 +2,11 @@
   import Logo from './Logo.svelte';
   import SyncBadge from './SyncBadge.svelte';
 
-  let { title = '', subtitle = '', store = null } = $props();
+  let { title = '', subtitle = '', store = null, wide = false } = $props();
 </script>
 
 <header>
-  <div class="inner">
+  <div class="inner" class:wide>
     <div class="id">
       <Logo />
       {#if title}<div class="title">{title}{#if subtitle}<span class="muted"> · {subtitle}</span>{/if}</div>{/if}
@@ -33,6 +33,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+  }
+  .inner.wide {
+    max-width: 1440px;
   }
   .id {
     min-width: 0;

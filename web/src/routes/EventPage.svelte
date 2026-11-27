@@ -40,9 +40,9 @@
   });
 </script>
 
-<Header title={m?.event.name ?? ''} {subtitle} {store} />
+<Header title={m?.event.name ?? ''} {subtitle} {store} wide={view === 'bracket'} />
 
-<main>
+<main class:wide={view === 'bracket'}>
   {#if store.error === 'notfound'}
     <div class="card message">
       <p>{t('event.notfound')}</p>
@@ -95,6 +95,9 @@
     display: flex;
     flex-direction: column;
     gap: 18px;
+  }
+  main.wide {
+    max-width: 1440px;
   }
   .message {
     padding: 24px 16px;

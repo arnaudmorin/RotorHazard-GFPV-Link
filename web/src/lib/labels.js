@@ -35,6 +35,13 @@ export function outcomeColor(o, position) {
   return 'var(--faint)';
 }
 
+/** "fai16de" -> "FAI 16 · double elimination" */
+export function formatLabel(format) {
+  const m = /^(fai|multigp)(\d+)(de|se)$/.exec(format || '');
+  if (!m) return '';
+  return `${m[1] === 'fai' ? 'FAI' : 'MultiGP'} ${m[2]} · ${t(`format.${m[3]}`)}`;
+}
+
 export function pilotName(m, pilotId) {
   return m.pilotById.get(pilotId)?.callsign ?? '?';
 }
