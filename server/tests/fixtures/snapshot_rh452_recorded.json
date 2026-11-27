@@ -1,0 +1,1174 @@
+{
+ "protocol": 2,
+ "plugin_version": "2.0.0",
+ "classes": [
+  {
+   "id": 1,
+   "name": "Qualification",
+   "kind": "qualifier",
+   "format": null,
+   "order": 1,
+   "ranking_label": "Race time",
+   "ranking": [
+    {
+     "pilot_id": 1,
+     "position": 1,
+     "metric": "3 laps \u00b7 0:59.407"
+    },
+    {
+     "pilot_id": 5,
+     "position": 2,
+     "metric": "3 laps \u00b7 0:59.435"
+    },
+    {
+     "pilot_id": 9,
+     "position": 3,
+     "metric": "3 laps \u00b7 0:59.463"
+    },
+    {
+     "pilot_id": 13,
+     "position": 4,
+     "metric": "3 laps \u00b7 0:59.491"
+    },
+    {
+     "pilot_id": 2,
+     "position": 5,
+     "metric": "3 laps \u00b7 1:00.164"
+    },
+    {
+     "pilot_id": 6,
+     "position": 6,
+     "metric": "3 laps \u00b7 1:00.192"
+    },
+    {
+     "pilot_id": 10,
+     "position": 7,
+     "metric": "3 laps \u00b7 1:00.220"
+    },
+    {
+     "pilot_id": 14,
+     "position": 8,
+     "metric": "3 laps \u00b7 1:00.248"
+    },
+    {
+     "pilot_id": 3,
+     "position": 9,
+     "metric": "3 laps \u00b7 1:00.921"
+    },
+    {
+     "pilot_id": 7,
+     "position": 10,
+     "metric": "3 laps \u00b7 1:00.949"
+    },
+    {
+     "pilot_id": 11,
+     "position": 11,
+     "metric": "3 laps \u00b7 1:00.977"
+    },
+    {
+     "pilot_id": 15,
+     "position": 12,
+     "metric": "3 laps \u00b7 1:01.005"
+    },
+    {
+     "pilot_id": 4,
+     "position": 13,
+     "metric": "2 laps \u00b7 0:42.128"
+    },
+    {
+     "pilot_id": 8,
+     "position": 14,
+     "metric": "2 laps \u00b7 0:42.156"
+    },
+    {
+     "pilot_id": 12,
+     "position": 15,
+     "metric": "2 laps \u00b7 0:42.184"
+    },
+    {
+     "pilot_id": 16,
+     "position": 16,
+     "metric": "2 laps \u00b7 0:42.212"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Regulation bracket, double elimination",
+   "kind": "bracket",
+   "format": "fai16de",
+   "order": 2,
+   "ranking_label": null,
+   "ranking": []
+  }
+ ],
+ "pilots": [
+  {
+   "id": 1,
+   "callsign": "Vortex",
+   "name": null,
+   "color": "#00ccff"
+  },
+  {
+   "id": 2,
+   "callsign": "Kestrel",
+   "name": null,
+   "color": "#c3ff00"
+  },
+  {
+   "id": 3,
+   "callsign": "Blaze",
+   "name": null,
+   "color": "#bfff00"
+  },
+  {
+   "id": 4,
+   "callsign": "Orbit",
+   "name": null,
+   "color": "#7f00ff"
+  },
+  {
+   "id": 5,
+   "callsign": "Nova",
+   "name": null,
+   "color": "#00fffb"
+  },
+  {
+   "id": 6,
+   "callsign": "Riptide",
+   "name": null,
+   "color": "#4000ff"
+  },
+  {
+   "id": 7,
+   "callsign": "Falco",
+   "name": null,
+   "color": "#0015ff"
+  },
+  {
+   "id": 8,
+   "callsign": "Zenith",
+   "name": null,
+   "color": "#ff002b"
+  },
+  {
+   "id": 9,
+   "callsign": "Drift",
+   "name": null,
+   "color": "#00ff88"
+  },
+  {
+   "id": 10,
+   "callsign": "Pixel",
+   "name": null,
+   "color": "#ff0000"
+  },
+  {
+   "id": 11,
+   "callsign": "Havoc",
+   "name": null,
+   "color": "#0d00ff"
+  },
+  {
+   "id": 12,
+   "callsign": "Spark",
+   "name": null,
+   "color": "#0d00ff"
+  },
+  {
+   "id": 13,
+   "callsign": "Turbo",
+   "name": null,
+   "color": "#00e1ff"
+  },
+  {
+   "id": 14,
+   "callsign": "Manta",
+   "name": null,
+   "color": "#006eff"
+  },
+  {
+   "id": 15,
+   "callsign": "Echo",
+   "name": null,
+   "color": "#00ff37"
+  },
+  {
+   "id": 16,
+   "callsign": "Glitch",
+   "name": null,
+   "color": "#0044ff"
+  }
+ ],
+ "heats": [
+  {
+   "id": 1,
+   "class_id": 1,
+   "name": "Heat 1",
+   "order": 1,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": 1,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 1,
+     "pilot_id": 2,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 2,
+     "pilot_id": 3,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 3,
+     "pilot_id": 4,
+     "freq": null,
+     "seed": null
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "class_id": 1,
+   "name": "Heat 2",
+   "order": 2,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": 5,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 1,
+     "pilot_id": 6,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 2,
+     "pilot_id": 7,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 3,
+     "pilot_id": 8,
+     "freq": null,
+     "seed": null
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "class_id": 1,
+   "name": "Heat 3",
+   "order": 3,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": 9,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 1,
+     "pilot_id": 10,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 2,
+     "pilot_id": 11,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 3,
+     "pilot_id": 12,
+     "freq": null,
+     "seed": null
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "class_id": 1,
+   "name": "Heat 4",
+   "order": 4,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": 13,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 1,
+     "pilot_id": 14,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 2,
+     "pilot_id": 15,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 3,
+     "pilot_id": 16,
+     "freq": null,
+     "seed": null
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "class_id": 2,
+   "name": "Race 1",
+   "order": 5,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": 16,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 1,
+     "pilot_id": 7,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 2,
+     "pilot_id": 14,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 3,
+     "pilot_id": 15,
+     "freq": null,
+     "seed": null
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "class_id": 2,
+   "name": "Race 2",
+   "order": 6,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": 5,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 1,
+     "pilot_id": 1,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 2,
+     "pilot_id": 10,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 3,
+     "pilot_id": 8,
+     "freq": null,
+     "seed": null
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "class_id": 2,
+   "name": "Race 3",
+   "order": 7,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": 3,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 1,
+     "pilot_id": 4,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 2,
+     "pilot_id": 2,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 3,
+     "pilot_id": 13,
+     "freq": null,
+     "seed": null
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "class_id": 2,
+   "name": "Race 4",
+   "order": 8,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": 12,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 1,
+     "pilot_id": 6,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 2,
+     "pilot_id": 9,
+     "freq": null,
+     "seed": null
+    },
+    {
+     "node": 3,
+     "pilot_id": 11,
+     "freq": null,
+     "seed": null
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "class_id": 2,
+   "name": "Race 5",
+   "order": 9,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 5,
+      "rank": 4
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 6,
+      "rank": 3
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 7,
+      "rank": 3
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 8,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "class_id": 2,
+   "name": "Race 6",
+   "order": 10,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 6,
+      "rank": 4
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 5,
+      "rank": 3
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 8,
+      "rank": 3
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 7,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "class_id": 2,
+   "name": "Race 7",
+   "order": 11,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 5,
+      "rank": 2
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 5,
+      "rank": 1
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 6,
+      "rank": 1
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 6,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "class_id": 2,
+   "name": "Race 8",
+   "order": 12,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 7,
+      "rank": 2
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 7,
+      "rank": 1
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 8,
+      "rank": 1
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 8,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "class_id": 2,
+   "name": "Race 9",
+   "order": 13,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 12,
+      "rank": 4
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 10,
+      "rank": 2
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 9,
+      "rank": 1
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 11,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "class_id": 2,
+   "name": "Race 10",
+   "order": 14,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 11,
+      "rank": 4
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 9,
+      "rank": 2
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 10,
+      "rank": 1
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 12,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "class_id": 2,
+   "name": "Race 11",
+   "order": 15,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 13,
+      "rank": 2
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 13,
+      "rank": 1
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 14,
+      "rank": 1
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 14,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "class_id": 2,
+   "name": "Race 12",
+   "order": 16,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 11,
+      "rank": 2
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 11,
+      "rank": 1
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 12,
+      "rank": 1
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 12,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "class_id": 2,
+   "name": "Race 13",
+   "order": 17,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 16,
+      "rank": 4
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 15,
+      "rank": 2
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 15,
+      "rank": 1
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 16,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "class_id": 2,
+   "name": "Final",
+   "order": 18,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 17,
+      "rank": 2
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 16,
+      "rank": 2
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 16,
+      "rank": 1
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": null,
+     "freq": null,
+     "seed": {
+      "type": "heat",
+      "id": 17,
+      "rank": 1
+     }
+    }
+   ]
+  }
+ ],
+ "races": [
+  {
+   "id": 1,
+   "heat_id": 1,
+   "class_id": 1,
+   "round": 1,
+   "started_at": 1795770000000,
+   "results": [
+    {
+     "pilot_id": 1,
+     "position": 1,
+     "laps": [
+      19007,
+      18800,
+      19100
+     ],
+     "total_ms": 59407,
+     "best_lap_ms": 18800
+    },
+    {
+     "pilot_id": 2,
+     "position": 2,
+     "laps": [
+      19314,
+      19050,
+      19300
+     ],
+     "total_ms": 60164,
+     "best_lap_ms": 19050
+    },
+    {
+     "pilot_id": 3,
+     "position": 3,
+     "laps": [
+      19621,
+      19300,
+      19500
+     ],
+     "total_ms": 60921,
+     "best_lap_ms": 19300
+    },
+    {
+     "pilot_id": 4,
+     "position": 4,
+     "laps": [
+      19928,
+      19700
+     ],
+     "total_ms": 42128,
+     "best_lap_ms": 19700
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "heat_id": 2,
+   "class_id": 1,
+   "round": 1,
+   "started_at": 1795770000000,
+   "results": [
+    {
+     "pilot_id": 5,
+     "position": 1,
+     "laps": [
+      19035,
+      18800,
+      19100
+     ],
+     "total_ms": 59435,
+     "best_lap_ms": 18800
+    },
+    {
+     "pilot_id": 6,
+     "position": 2,
+     "laps": [
+      19342,
+      19050,
+      19300
+     ],
+     "total_ms": 60192,
+     "best_lap_ms": 19050
+    },
+    {
+     "pilot_id": 7,
+     "position": 3,
+     "laps": [
+      19649,
+      19300,
+      19500
+     ],
+     "total_ms": 60949,
+     "best_lap_ms": 19300
+    },
+    {
+     "pilot_id": 8,
+     "position": 4,
+     "laps": [
+      19956,
+      19700
+     ],
+     "total_ms": 42156,
+     "best_lap_ms": 19700
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "heat_id": 3,
+   "class_id": 1,
+   "round": 1,
+   "started_at": 1795770000000,
+   "results": [
+    {
+     "pilot_id": 9,
+     "position": 1,
+     "laps": [
+      19063,
+      18800,
+      19100
+     ],
+     "total_ms": 59463,
+     "best_lap_ms": 18800
+    },
+    {
+     "pilot_id": 10,
+     "position": 2,
+     "laps": [
+      19370,
+      19050,
+      19300
+     ],
+     "total_ms": 60220,
+     "best_lap_ms": 19050
+    },
+    {
+     "pilot_id": 11,
+     "position": 3,
+     "laps": [
+      19677,
+      19300,
+      19500
+     ],
+     "total_ms": 60977,
+     "best_lap_ms": 19300
+    },
+    {
+     "pilot_id": 12,
+     "position": 4,
+     "laps": [
+      19984,
+      19700
+     ],
+     "total_ms": 42184,
+     "best_lap_ms": 19700
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "heat_id": 4,
+   "class_id": 1,
+   "round": 1,
+   "started_at": 1795770000000,
+   "results": [
+    {
+     "pilot_id": 13,
+     "position": 1,
+     "laps": [
+      19091,
+      18800,
+      19100
+     ],
+     "total_ms": 59491,
+     "best_lap_ms": 18800
+    },
+    {
+     "pilot_id": 14,
+     "position": 2,
+     "laps": [
+      19398,
+      19050,
+      19300
+     ],
+     "total_ms": 60248,
+     "best_lap_ms": 19050
+    },
+    {
+     "pilot_id": 15,
+     "position": 3,
+     "laps": [
+      19705,
+      19300,
+      19500
+     ],
+     "total_ms": 61005,
+     "best_lap_ms": 19300
+    },
+    {
+     "pilot_id": 16,
+     "position": 4,
+     "laps": [
+      20012,
+      19700
+     ],
+     "total_ms": 42212,
+     "best_lap_ms": 19700
+    }
+   ]
+  }
+ ],
+ "live": {
+  "current_heat_id": null,
+  "state": "idle",
+  "updated_at": 1795800973045
+ }
+}

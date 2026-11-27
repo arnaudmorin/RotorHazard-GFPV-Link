@@ -1,3 +1,5 @@
 passwords.php
 log.txt
 __pycache__/
+*.pyc
+node_modules/

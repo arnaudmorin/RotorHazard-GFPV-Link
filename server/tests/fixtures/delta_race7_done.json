@@ -1,0 +1,249 @@
+{
+ "protocol": 2,
+ "plugin_version": "2.0.0",
+ "races": [
+  {
+   "id": 19,
+   "heat_id": 207,
+   "class_id": 2,
+   "round": 1,
+   "started_at": 1764244560000,
+   "results": [
+    {
+     "pilot_id": 1,
+     "laps": [
+      18452,
+      19095,
+      19083
+     ],
+     "total_ms": 56630,
+     "best_lap_ms": 18452,
+     "position": 1
+    },
+    {
+     "pilot_id": 3,
+     "laps": [
+      19480,
+      19090,
+      18931
+     ],
+     "total_ms": 57501,
+     "best_lap_ms": 18931,
+     "position": 2
+    },
+    {
+     "pilot_id": 4,
+     "laps": [
+      18771,
+      19595,
+      19609
+     ],
+     "total_ms": 57975,
+     "best_lap_ms": 18771,
+     "position": 3
+    },
+    {
+     "pilot_id": 6,
+     "laps": [
+      19994,
+      19248,
+      18930
+     ],
+     "total_ms": 58172,
+     "best_lap_ms": 18930,
+     "position": 4
+    }
+   ]
+  }
+ ],
+ "heats": [
+  {
+   "id": 209,
+   "class_id": 2,
+   "name": "Race 9",
+   "order": 9,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": null,
+     "freq": {
+      "label": "R1",
+      "mhz": 5658
+     },
+     "seed": {
+      "type": "heat",
+      "id": 208,
+      "rank": 4
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": 14,
+     "freq": {
+      "label": "R3",
+      "mhz": 5732
+     },
+     "seed": {
+      "type": "heat",
+      "id": 206,
+      "rank": 2
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": 10,
+     "freq": {
+      "label": "R6",
+      "mhz": 5843
+     },
+     "seed": {
+      "type": "heat",
+      "id": 205,
+      "rank": 1
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": 4,
+     "freq": {
+      "label": "R8",
+      "mhz": 5917
+     },
+     "seed": {
+      "type": "heat",
+      "id": 207,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": 210,
+   "class_id": 2,
+   "name": "Race 10",
+   "order": 10,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": 6,
+     "freq": {
+      "label": "R1",
+      "mhz": 5658
+     },
+     "seed": {
+      "type": "heat",
+      "id": 207,
+      "rank": 4
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": 15,
+     "freq": {
+      "label": "R3",
+      "mhz": 5732
+     },
+     "seed": {
+      "type": "heat",
+      "id": 205,
+      "rank": 2
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": 9,
+     "freq": {
+      "label": "R6",
+      "mhz": 5843
+     },
+     "seed": {
+      "type": "heat",
+      "id": 206,
+      "rank": 1
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": null,
+     "freq": {
+      "label": "R8",
+      "mhz": 5917
+     },
+     "seed": {
+      "type": "heat",
+      "id": 208,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": 212,
+   "class_id": 2,
+   "name": "Race 12",
+   "order": 12,
+   "status": "planned",
+   "slots": [
+    {
+     "node": 0,
+     "pilot_id": 3,
+     "freq": {
+      "label": "R1",
+      "mhz": 5658
+     },
+     "seed": {
+      "type": "heat",
+      "id": 207,
+      "rank": 2
+     }
+    },
+    {
+     "node": 1,
+     "pilot_id": 1,
+     "freq": {
+      "label": "R3",
+      "mhz": 5732
+     },
+     "seed": {
+      "type": "heat",
+      "id": 207,
+      "rank": 1
+     }
+    },
+    {
+     "node": 2,
+     "pilot_id": null,
+     "freq": {
+      "label": "R6",
+      "mhz": 5843
+     },
+     "seed": {
+      "type": "heat",
+      "id": 208,
+      "rank": 1
+     }
+    },
+    {
+     "node": 3,
+     "pilot_id": null,
+     "freq": {
+      "label": "R8",
+      "mhz": 5917
+     },
+     "seed": {
+      "type": "heat",
+      "id": 208,
+      "rank": 2
+     }
+    }
+   ]
+  }
+ ],
+ "live": {
+  "current_heat_id": 208,
+  "state": "idle",
+  "updated_at": 1764246180000
+ }
+}
