@@ -12,6 +12,8 @@ final class Request
         public readonly array $headers = [],
         public readonly string $body = '',
         public readonly string $clientIp = '',
+        /** User authenticated by the web server (Apache basic auth), '' if none. */
+        public readonly string $remoteUser = '',
     ) {
     }
 
@@ -41,6 +43,7 @@ final class Request
             $headers,
             (string) file_get_contents('php://input'),
             (string) ($_SERVER['REMOTE_ADDR'] ?? ''),
+            (string) ($_SERVER['REMOTE_USER'] ?? $_SERVER['REDIRECT_REMOTE_USER'] ?? ''),
         );
     }
 

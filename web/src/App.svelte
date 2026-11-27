@@ -10,6 +10,11 @@
   {#key route.slug}
     <EventPage slug={route.slug} view={route.view} pilotId={route.pilotId ?? null} />
   {/key}
+{:else if route.name === 'admin'}
+  <!-- Loaded on demand: pilots never download the admin. -->
+  {#await import('./routes/Admin.svelte') then { default: Admin }}
+    <Admin />
+  {/await}
 {:else}
   <EventList />
 {/if}

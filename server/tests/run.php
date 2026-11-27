@@ -274,5 +274,54 @@ test('token rotation', function () use ($snapshot) {
     check(req($app, 'PUT', "/api/v2/events/$slug/snapshot", $snapshot, ['Authorization' => "Bearer $new"])->status === 200, 'new token accepted');
 });
 
+test('admin auth', function () {
+    [, , , , $pdo] = setup();
+    $off = new App($pdo, ['max_body' => 1024, 'bad_token_delay' => 0]);
+    check(req($off, 'GET', '/api/v2/admin/events')->status === 403, 'admin off without a password hash');
+
+    $app = new App($pdo, ['max_body' => 1024, 'bad_token_delay' => 0, 'admin_password_hash' => password_hash('correct horse', PASSWORD_DEFAULT)]);
+    $basic = static fn(string $pw) => ['Authorization' => 'Basic ' . base64_encode("admin:$pw")];
+    $r = req($app, 'GET', '/api/v2/admin/events');
+    check($r->status === 401 && !isset($r->headers['WWW-Authenticate']), 'no password -> 401 without browser dialog');
+    check(req($app, 'GET', '/api/v2/admin/events', null, $basic('wrong'))->status === 401, 'wrong password -> 401');
+    $r = req($app, 'GET', '/api/v2/admin/events', null, $basic('correct horse'));
+    check($r->status === 200 && count(body($r)['events']) === 1, 'right password lists events');
+    check(($r->headers['Cache-Control'] ?? '') === 'no-store', 'admin answers are not cached');
+
+    $apache = $app->handle(new Request('GET', '/api/v2/admin/events', [], '', '127.0.0.1', 'arnaud'));
+    check($apache->status === 200, 'user authenticated by Apache is trusted');
+    check(req($app, 'GET', '/api/v2/events/x/snapshot', null, $basic('correct horse'))->status === 405, 'admin password does not open push');
+});
+
+test('admin manages events', function () use ($snapshot) {
+    [, , , , $pdo] = setup();
+    $app = new App($pdo, ['max_body' => 4 * 1024 * 1024, 'bad_token_delay' => 0, 'admin_password_hash' => password_hash('correct horse', PASSWORD_DEFAULT)]);
+    $auth = ['Authorization' => 'Basic ' . base64_encode('admin:correct horse')];
+
+    check(req($app, 'POST', '/api/v2/admin/events', ['name' => ''], $auth)->status === 422, 'empty name refused');
+    check(req($app, 'POST', '/api/v2/admin/events', ['name' => 'X', 'date' => '2026-02-30'], $auth)->status === 422, 'impossible date refused');
+    $r = req($app, 'POST', '/api/v2/admin/events', ['name' => 'Coupe de Noël', 'date' => '2026-12-20'], $auth);
+    $made = body($r);
+    check($r->status === 201 && str_starts_with($made['slug'], 'coupe-de-noel-') && strlen($made['token']) >= 32, 'create returns slug and token');
+    check(req($app, 'PUT', "/api/v2/events/{$made['slug']}/snapshot", $snapshot, ['Authorization' => "Bearer {$made['token']}"])->status === 200, 'new token pushes');
+
+    $row = body(req($app, 'GET', '/api/v2/admin/events', null, $auth))['events'][0];
+    check($row['slug'] === $made['slug'] && $row['counts']['pilots'] === count($snapshot['pilots']) && $row['plugin_version'] !== null, 'list shows counts and plugin version');
+
+    $before = body(req($app, 'GET', "/api/v2/events/{$made['slug']}"))['revision'];
+    $r = req($app, 'PATCH', "/api/v2/admin/events/{$made['slug']}", ['name' => 'Coupe de Noël 2026', 'status' => 'locked'], $auth);
+    check($r->status === 200 && body($r)['name'] === 'Coupe de Noël 2026' && body($r)['status'] === 'locked', 'rename and lock');
+    $pub = body(req($app, 'GET', "/api/v2/events/{$made['slug']}"));
+    check($pub['revision'] > $before && $pub['event']['status'] === 'locked', 'phones see the change (revision bumped)');
+    check(req($app, 'PUT', "/api/v2/events/{$made['slug']}/snapshot", $snapshot, ['Authorization' => "Bearer {$made['token']}"])->status === 423, 'locked event refuses pushes');
+    check(req($app, 'PATCH', "/api/v2/admin/events/{$made['slug']}", ['status' => 'gone'], $auth)->status === 422, 'unknown status refused');
+
+    $new = body(req($app, 'POST', "/api/v2/admin/events/{$made['slug']}/token", null, $auth))['token'];
+    req($app, 'PATCH', "/api/v2/admin/events/{$made['slug']}", ['status' => 'live'], $auth);
+    check(req($app, 'PUT', "/api/v2/events/{$made['slug']}/snapshot", $snapshot, ['Authorization' => "Bearer {$made['token']}"])->status === 401, 'old token dead after rotation');
+    check(req($app, 'PUT', "/api/v2/events/{$made['slug']}/snapshot", $snapshot, ['Authorization' => "Bearer $new"])->status === 200, 'rotated token pushes');
+    check(req($app, 'PATCH', '/api/v2/admin/events/nope', ['status' => 'live'], $auth)->status === 404, 'unknown event 404');
+});
+
 echo "\n$passes passed, $failures failed\n";
 exit($failures === 0 ? 0 : 1);

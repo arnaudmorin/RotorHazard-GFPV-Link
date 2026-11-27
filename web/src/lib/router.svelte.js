@@ -1,9 +1,10 @@
-// Minimal history router: /, /e/<slug>, /e/<slug>/<tab>, /e/<slug>/pilot/<id>.
+// Minimal history router: /, /admin, /e/<slug>, /e/<slug>/<tab>, /e/<slug>/pilot/<id>.
 
 const TABS = new Set(['live', 'me', 'bracket', 'results']);
 
 export function parse(pathname) {
   const parts = pathname.split('/').filter(Boolean).map(decodeURIComponent);
+  if (parts[0] === 'admin') return { name: 'admin' };
   if (parts[0] !== 'e' || !parts[1]) return { name: 'home' };
   const slug = parts[1];
   if (parts[2] === 'pilot' && /^\d+$/.test(parts[3] || '')) return { name: 'event', slug, view: 'pilot', pilotId: Number(parts[3]) };

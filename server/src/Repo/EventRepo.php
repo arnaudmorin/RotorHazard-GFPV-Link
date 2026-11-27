@@ -40,6 +40,41 @@ final class EventRepo
         ], $rows);
     }
 
+    /** Admin list: every event, newest first, with what the timer has pushed. */
+    public function listAll(): array
+    {
+        $rows = $this->pdo->query(
+            'SELECT e.slug, e.name, e.event_date, e.status, e.revision, e.plugin_version, e.live_state,
+                    e.created_at, e.updated_at,
+                    (SELECT COUNT(*) FROM pilots p WHERE p.event_id = e.id) AS pilots,
+                    (SELECT COUNT(*) FROM heats h WHERE h.event_id = e.id) AS heats,
+                    (SELECT COUNT(*) FROM races r WHERE r.event_id = e.id) AS races
+             FROM events e
+             ORDER BY e.created_at DESC, e.id DESC'
+        )->fetchAll();
+
+        return array_map(static fn(array $r) => [
+            'slug' => $r['slug'],
+            'name' => $r['name'],
+            'date' => $r['event_date'],
+            'status' => $r['status'],
+            'revision' => (int) $r['revision'],
+            'plugin_version' => $r['plugin_version'],
+            'live_state' => $r['live_state'],
+            'created_at' => $r['created_at'],
+            'updated_at' => $r['updated_at'],
+            'counts' => ['pilots' => (int) $r['pilots'], 'heats' => (int) $r['heats'], 'races' => (int) $r['races']],
+        ], $rows);
+    }
+
+    /** Rename or re-date an event. */
+    public function update(string $slug, string $name, ?string $date): bool
+    {
+        $stmt = $this->pdo->prepare('UPDATE events SET name = ?, event_date = ?, revision = revision + 1, updated_at = ? WHERE slug = ?');
+        $stmt->execute([$name, $date, Db::now(), $slug]);
+        return $stmt->rowCount() > 0;
+    }
+
     /**
      * Create an event. Returns the slug and the clear-text push token, which is not stored.
      * @return array{slug:string, token:string}
@@ -70,7 +105,8 @@ final class EventRepo
         if (!in_array($status, self::STATUSES, true)) {
             throw new \InvalidArgumentException("Unknown status $status");
         }
-        $stmt = $this->pdo->prepare('UPDATE events SET status = ?, updated_at = ? WHERE slug = ?');
+        // Bump the revision: the status is part of the public event, so phones must refetch.
+        $stmt = $this->pdo->prepare('UPDATE events SET status = ?, revision = revision + 1, updated_at = ? WHERE slug = ?');
         $stmt->execute([$status, Db::now(), $slug]);
         return $stmt->rowCount() > 0;
     }

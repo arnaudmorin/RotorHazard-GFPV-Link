@@ -18,4 +18,7 @@ return [
     'max_body' => 4 * 1024 * 1024,
     // Seconds to wait before answering a bad token (slows brute force).
     'bad_token_delay' => 1,
+    // Web admin (/admin) password hash, from `php bin/admin-password.php`. Empty = admin off,
+    // unless Apache basic auth protects /admin and /api/v2/admin (see public/.htaccess).
+    'admin_password_hash' => '',
 ];
