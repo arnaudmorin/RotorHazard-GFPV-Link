@@ -8,7 +8,7 @@ It publishes a RotorHazard race day live on [https://link.gfpv.fr](https://link.
 |---|---|
 | `plugin/gfpvlink/` | RotorHazard plugin (RH 4.5+) |
 | `server/` | PHP 8 + MySQL API (`/api/v2`) |
-| `web/` | Pilot-facing web app (v2 in progress; the PHP pages there are v1) |
+| `web/` | Pilot web app (Svelte + Vite), built into `server/public/app/` |
 | `docs/protocol.md` | The JSON contract between all three |
 
 ## Plugin
@@ -34,3 +34,15 @@ Point the vhost's DocumentRoot at `server/public` (`.htaccess` routes `/api/*` t
 Other commands: `php bin/event.php list | rotate-token <slug> | status <slug> live|locked|archived`.
 
 Tests (SQLite, no MySQL needed): `php tests/run.php`.
+
+## Web app
+
+Mobile-first pages for pilots: **Live** (now racing, next up, on deck), **Me** (your next heat, frequency, how many heats before you, your results), **Results** (rankings and every race), and per-pilot pages. URLs look like `https://link.gfpv.fr/e/<event-id>`.
+
+```sh
+cd web
+npm install
+npm run dev      # http://localhost:5173, proxies /api to VITE_API_PROXY (default http://127.0.0.1:8098)
+npm test         # model tests (bracket inference, running order, seeds)
+npm run build    # writes server/public/app/, served by Apache through .htaccess
+```
