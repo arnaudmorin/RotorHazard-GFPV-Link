@@ -1,4 +1,4 @@
-// App-shell service worker. Served at /sw.js (see server/public/.htaccess) so it covers /e/… pages.
+// App-shell service worker. Served at /sw.js (see server/internal/site) so it covers /e/… pages.
 // - Page navigations: network first, falling back to the last shell when offline.
 // - Hashed build assets (/app/assets/…): cache first; they never change.
 // - The API is never cached: results must always be live.

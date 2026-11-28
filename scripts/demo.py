@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Live demo: plays the rest of a race day against a GFPV Link server, like a timer would.
 
-Loads server/tests/fixtures/snapshot_raceday.json (qualifier + FAI 16 double elimination,
+Loads server/testdata/snapshot_raceday.json (qualifier + FAI 16 double elimination,
 Race 7 running), then runs every remaining bracket race: fills the heat's pilots from the
 seeds (as RotorHazard does when a heat becomes current), staging -> racing -> done, random
 lap times, results, next heat. Loops forever (restarting the bracket) until Ctrl+C.
@@ -9,7 +9,7 @@ lap times, results, next heat. Loops forever (restarting the bracket) until Ctrl
 With --qualifier it plays a qualification instead: 24 pilots in 6 heats, 4 rounds, a heat
 after another, with the "Best 3 consecutive laps" ranking updated after every race.
 
-    python3 scripts/demo.py http://127.0.0.1:8098 <event-id> <push-token> [--qualifier] [--fast]
+    python3 scripts/demo.py http://127.0.0.1:8080 <event-id> <push-token> [--qualifier] [--fast]
 
 Stdlib only. Times: staging 5 s, racing 25 s, done 4 s, idle 6 s (--fast divides by 3).
 """
@@ -21,7 +21,7 @@ import sys
 import time
 import urllib.request
 
-FIXTURE = pathlib.Path(__file__).resolve().parent.parent / "server/tests/fixtures/snapshot_raceday.json"
+FIXTURE = pathlib.Path(__file__).resolve().parent.parent / "server/testdata/snapshot_raceday.json"
 
 
 def push(base, slug, token, method, path, body):

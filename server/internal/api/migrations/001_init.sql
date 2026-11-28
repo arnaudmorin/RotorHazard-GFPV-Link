@@ -1,5 +1,4 @@
--- GFPV Link v2 schema (SQLite: local development and tests).
--- Must stay equivalent to migrations/mysql/001_init.sql.
+-- GFPV Link v2 schema (SQLite).
 
 CREATE TABLE events (
   id              INTEGER PRIMARY KEY AUTOINCREMENT,

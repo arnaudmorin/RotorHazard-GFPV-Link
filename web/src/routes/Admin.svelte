@@ -1,7 +1,7 @@
 <script>
   // Race day admin: create events, hand the Event ID + push token to RotorHazard,
   // lock / archive, rename, rotate tokens, and show the pilot link as a QR code.
-  // Access: Apache basic auth (if set up) or the admin password from config.php.
+  // Access: the admin password (GFPV_ADMIN_PASSWORD on the server).
   import { onMount } from 'svelte';
   import Logo from '../components/Logo.svelte';
   import QrCode from '../components/QrCode.svelte';
@@ -56,7 +56,7 @@
 
   onMount(async () => {
     document.title = 'Admin · GFPV Link';
-    // Apache basic auth needs no header; otherwise reuse this tab's saved password.
+    // Reuse this tab's saved password, if any.
     const candidate = savedAuth();
     try {
       events = (await adminFetch(candidate, 'GET', '/events')).events;

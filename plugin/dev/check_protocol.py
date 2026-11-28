@@ -1,4 +1,4 @@
-"""Ad-hoc mirror of server/src/Sync/PayloadValidator.php rules, for recorded payloads."""
+"""Ad-hoc mirror of the server payload rules (server/internal/api/payload.go), for recorded payloads."""
 import json, re, sys
 errs = []
 def e(p, m): errs.append(f"{p}: {m}")

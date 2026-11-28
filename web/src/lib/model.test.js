@@ -16,9 +16,9 @@ import {
 } from './model.js';
 import { ms, channel } from './format.js';
 
-// Same fixture the PHP tests push: qualifier (heats 101-104) + FAI 16 DE (heats 201-214),
+// Same fixture the server tests push: qualifier (heats 101-104) + FAI 16 DE (heats 201-214),
 // races 1-6 done, Race 7 (heat 207) racing.
-const raw = JSON.parse(readFileSync(new URL('../../../server/tests/fixtures/snapshot_raceday.json', import.meta.url)));
+const raw = JSON.parse(readFileSync(new URL('../../../server/testdata/snapshot_raceday.json', import.meta.url)));
 const m = buildModel(raw);
 const heat = (id) => m.heatById.get(id);
 

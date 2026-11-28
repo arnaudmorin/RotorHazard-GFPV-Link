@@ -27,10 +27,7 @@ Expected: 3 snapshots and 3 deltas, all `OK`. The deltas are:
 - race 1's results with the bracket heats and class;
 - the live state for heat 6.
 
-To push to a real server instead of `recorder.py`, set `GFPV_SERVER`, `GFPV_EVENT` and `GFPV_TOKEN` before starting RotorHazard. Use the Event ID and token printed by `php bin/event.php create`.
-
-The server tests can also run against MySQL:
-`GFPV_TEST_DSN='mysql:host=…;dbname=…' GFPV_TEST_USER=… GFPV_TEST_PASS=… php server/tests/run.php`. This drops every table in that database, so only use a throwaway database.
+To push to a real server instead of `recorder.py`, set `GFPV_SERVER`, `GFPV_EVENT` and `GFPV_TOKEN` before starting RotorHazard. Use the Event ID and token from the admin, or from `docker compose exec gfpvlink gfpvlink event create "Test"`.
 
 Notes:
 - `rhapi.db.option_set` does not fire `OPTION_SET` (only the settings page does), so the scenario fires the event itself.

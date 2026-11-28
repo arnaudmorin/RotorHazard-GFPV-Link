@@ -1,0 +1,10 @@
+.git
+.env
+**/node_modules
+**/__pycache__
+dist
+server/internal/site/dist/app
+plugin
+scripts
+docs
+*.md

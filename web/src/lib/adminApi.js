@@ -32,7 +32,7 @@ export function saveAuth(value) {
   }
 }
 
-/** auth: an Authorization header value, or null to rely on Apache basic auth. */
+/** auth: an Authorization header value (HTTP Basic with the admin password), or null. */
 export async function adminFetch(auth, method, path, body) {
   const headers = { Accept: 'application/json' };
   if (auth) headers.Authorization = auth;

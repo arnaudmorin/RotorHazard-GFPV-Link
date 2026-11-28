@@ -3,4 +3,9 @@ log.txt
 __pycache__/
 *.pyc
 node_modules/
-dist/
+/dist/
+.env
+server/internal/site/dist/app/
+server/gfpvlink
+*.sqlite
+*.sqlite-*

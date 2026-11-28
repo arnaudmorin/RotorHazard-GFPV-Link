@@ -1,6 +1,6 @@
 # GFPV Link protocol v2
 
-This file is the contract between the RotorHazard plugin, the PHP API and the web app.
+This file is the contract between the RotorHazard plugin, the server API and the web app.
 When it changes, bump `protocol` in `/api/v2/health` if the change is breaking.
 
 Conventions:
@@ -20,7 +20,7 @@ Conventions:
 | POST | `/api/v2/events/{slug}/delta` | push token | Applies a partial change |
 
 **Push token:** `Authorization: Bearer <token>`. `X-GFPV-Token: <token>` is accepted for hosts that strip the `Authorization` header.
-The token is shown once, when the event is created (`server/bin/event.php create`).
+The token is shown once, when the event is created (in the admin, or `gfpvlink event create`).
 
 **Errors:** `{"error": "<code>", "message": "<human text>"}`.
 

@@ -7,8 +7,8 @@ It publishes a RotorHazard race day live on [https://link.gfpv.fr](https://link.
 | Folder | What |
 |---|---|
 | `plugin/gfpvlink/` | RotorHazard plugin (RH 4.5+) |
-| `server/` | PHP 8 + MySQL API (`/api/v2`) |
-| `web/` | Pilot web app (Svelte + Vite), built into `server/public/app/` |
+| `server/` | Go server: API (`/api/v2`), SQLite, and the web app embedded in one binary |
+| `web/` | Pilot web app (Svelte + Vite), built into the server |
 | `docs/protocol.md` | The JSON contract between all three |
 
 ## Plugin
@@ -23,30 +23,35 @@ Tests: `cd plugin && python3 -m unittest discover -s tests`. To check against a 
 
 ## Server
 
-```sh
-cd server
-cp config.sample.php config.php        # DB credentials (use a new, empty database)
-php bin/migrate.php                     # create tables
-php bin/admin-password.php              # prints the admin_password_hash line for config.php
-```
-
-Point the vhost's DocumentRoot at `server/public`, with `AllowOverride All` (`.htaccess` routes `/api/*` to PHP and every page to the web app). Apache needs `mod_rewrite`; `mod_headers` and `mod_deflate` are recommended.
-
-**Admin** (`/admin`): create race days and get the Event ID and push token for RotorHazard, rename them, set them live / locked / archived, rotate tokens, and show the pilot link as a QR code. Sign in with the password from `admin-password.php`. To keep using Apache basic auth (the old `htpasswd-link.gfpv.fr`) instead, uncomment the block at the end of `public/.htaccess`.
-
-The same actions exist on the command line: `php bin/event.php create "GFPV Cup R3" 2026-11-27 | list | rotate-token <slug> | status <slug> live|locked|archived`.
-
-### Deploy
+Runs with Docker Compose: one container, one static Go binary, the SQLite database in the `gfpvlink-data` volume.
 
 ```sh
-./scripts/release.sh     # tests + builds the web app, writes dist/gfpvlink-server-<v>.tar.gz and dist/gfpvlink-plugin-<v>.zip
+cp .env.example .env          # set GFPV_ADMIN_PASSWORD (and GFPV_PORT if 8080 is taken)
+docker compose up -d --build  # http://<host>:8080
 ```
 
-Extract the server archive on the host (it never contains `config.php` or `var/`, so updates keep them), then run `php bin/migrate.php`. Install the plugin zip in RotorHazard (`plugins/`, or the plugin installer).
+Put it behind your HTTPS reverse proxy (Caddy, nginx, Traefik) for `link.gfpv.fr`. The server compresses its answers itself; plain HTTP is fine between the proxy and the container.
 
-**Upgrading from v1:** v1 and v2 share table names, so v2 needs a **new database**: `migrate.php` refuses to run on a v1 database. The old pages (`view-*.php`, `register/`) are gone; their URLs redirect to the event list and `/admin`.
+**Admin** (`/admin`): create race days and get the Event ID and push token for RotorHazard, rename them, set them live / locked / archived, rotate tokens, and show the pilot link as a QR code. Sign in with `GFPV_ADMIN_PASSWORD`. To keep the clear password out of `.env`, put a bcrypt hash in `GFPV_ADMIN_PASSWORD_HASH` instead (`docker compose run --rm -T gfpvlink admin-password`).
 
-Tests (SQLite, no MySQL needed): `php tests/run.php`.
+The same actions exist on the command line:
+
+```sh
+docker compose exec gfpvlink gfpvlink event create "GFPV Cup R3" 2026-11-27
+docker compose exec gfpvlink gfpvlink event list
+docker compose exec gfpvlink gfpvlink event rotate-token <slug>
+docker compose exec gfpvlink gfpvlink event status <slug> live|locked|archived
+```
+
+**Backup:** the whole state is one SQLite file. `docker compose cp gfpvlink:/data/gfpvlink.sqlite backup.sqlite` (stop the container first for a consistent copy, or use `sqlite3 .backup`).
+
+**Upgrading from v1:** nothing is migrated from the v1 MySQL database. The old pages (`view-*.php`, `register/`) are gone; their URLs redirect to the event list and `/admin`.
+
+**Release:** `./scripts/release.sh` runs the tests, builds the image `gfpvlink:<version>` and writes `dist/gfpvlink-plugin-<version>.zip` for RotorHazard.
+
+**Tests:** `docker build --target test .` (Go server and web app). With Go 1.26 installed: `cd server && go test ./...`.
+
+**Without Docker:** build the web app (below), then `cd server && go build && GFPV_ADMIN_PASSWORD=… ./gfpvlink`. Settings: `GFPV_LISTEN` (default `:8080`), `GFPV_DB` (default `gfpvlink.sqlite`). `./gfpvlink help` lists the commands.
 
 ## Web app
 
@@ -55,7 +60,9 @@ Mobile-first pages for pilots: **Live** (now racing, next up, on deck), **Me** (
 ```sh
 cd web
 npm install
-npm run dev      # http://localhost:5173, proxies /api to VITE_API_PROXY (default http://127.0.0.1:8098)
+npm run dev      # http://localhost:5173, proxies /api to VITE_API_PROXY (default http://127.0.0.1:8080)
 npm test         # model tests (bracket inference, running order, seeds)
-npm run build    # writes server/public/app/, served by Apache through .htaccess
+npm run build    # writes server/internal/site/dist/app/, embedded by the next Go build
 ```
+
+`scripts/demo.py <server> <event-id> <token> [--qualifier] [--fast]` plays a race day against a server, like a timer would.
